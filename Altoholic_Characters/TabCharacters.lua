@@ -703,8 +703,9 @@ addon:Controller("AltoholicUI.TabCharactersCategoriesList", {
 	
 		local realmTable
 		local accountTable
-		local currentRealm = ""
-		local currentAccount = ""
+		-- Forever character keys may have an empty realm, so use nil for an uninitialized group.
+		local currentRealm
+		local currentAccount
 	
 		DataStore:IterateCharactersSorted(nil, nil, function(account, realm, characterName, character) 
 			-- Sequence break on the account ? add an account line
@@ -713,6 +714,7 @@ addon:Controller("AltoholicUI.TabCharactersCategoriesList", {
 				accountTable = categories[#categories]
 				
 				currentAccount = account
+				currentRealm = nil
 			end
 			
 			-- Sequence break on the realm ? add a realm line
