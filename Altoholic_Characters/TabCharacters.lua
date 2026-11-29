@@ -405,6 +405,25 @@ local function ProfessionsIcon_Initialize(frame, level)
 			end
 		end
 		
+		-- First Aid
+		rank, maxRank = DataStore:GetFirstAidRank(character)
+		if maxRank > 0 then
+			local firstAid = addon.TradeSkills.Names.FIRSTAID
+			
+			if last and rank then
+				local info = frame:CreateInfo()
+				
+				info.text = format("%s %s(%s)", firstAid, colors.green, rank )
+				info.hasArrow = 1
+				info.checked = (firstAid == (currentProfession or ""))
+				info.value = firstAid
+				info.func = OnProfessionChange
+				frame:AddButtonInfo(info, level)
+			else
+				frame:AddButton(colors.grey..firstAid, nil, nil)
+			end
+		end
+		
 		frame:AddTitle(" ")
 		frame:AddButton(TRADE_SKILLS_LEARNED_TAB, nil, OnShowLearned, nil, options["ViewLearnedRecipes"])
 		frame:AddButton(TRADE_SKILLS_UNLEARNED_TAB, nil, OnShowUnlearned, nil, options["ViewUnlearnedRecipes"])
