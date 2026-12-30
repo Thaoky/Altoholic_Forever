@@ -563,7 +563,7 @@ Columns.RegisterColumn("AiL", {
 			tt:AddLine(DataStore:GetColoredCharacterName(character),1,1,1)
 			tt:AddLine(format("%s%s: %s%.1f",
 				colors.white, L["COLUMN_ILEVEL_TITLE"],
-				colors.green, DataStore:GetAverageItemLevel(character)
+				colors.green, DataStore:GetAverageItemLevel(character) or 0
 			),1,1,1)
 
 			-- addon:AiLTooltip()
